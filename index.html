@@ -238,7 +238,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;'
 const clean = value => String(value ?? '').trim();
 const bool = value => value === true || value === 1 || value === '1' || ['true','yes','y','x','✓','✅','đã','da','ok'].includes(String(value ?? '').trim().toLowerCase());
 const comparableTag = value => clean(value).replace(/^VH[\s-]*/i,'').replace(/^0+(?=\d)/,'').toUpperCase();
-const displayTag = value => /^VH[\s-]*/i.test(clean(value)) ? clean(value).replace(/^VH[\s-]*/i,'VH-') : 'VH-' + clean(value);
+const displayTag = value => clean(value).replace(/^VH[\s-]*/i, '');
 const currentBaseUrl = () => location.href.split('#')[0];
 const todayText = () => {const d=new Date();return [String(d.getDate()).padStart(2,'0'),String(d.getMonth()+1).padStart(2,'0'),d.getFullYear()].join('/')};
 
